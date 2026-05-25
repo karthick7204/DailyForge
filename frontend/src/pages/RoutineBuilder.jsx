@@ -3,7 +3,8 @@ import {
   DndContext,
   DragOverlay,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
@@ -53,9 +54,19 @@ export default function RoutineBuilder() {
 
   const normalizeDay = (day) => String(day || "").trim().toLowerCase();
 
-  // Configure sensors for drag-and-drop (mouse + keyboard)
+  // Configure sensors for drag-and-drop (mouse, touch + keyboard)
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(MouseSensor, {
+      activationConstraint: {
+        distance: 10,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 250,
+        tolerance: 5,
+      },
+    }),
     useSensor(KeyboardSensor)
   );
 
